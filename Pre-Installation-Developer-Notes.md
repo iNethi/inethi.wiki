@@ -14,7 +14,8 @@
 * Install pip3 which is the package manager for Python.
 * Install Ansibile which we will use later to install the iNethi system.
 * Install OpenSSH server.
-This brings us to the end of the basics section. Next we will cover some items that might be new to the average Linux user 
+* This brings us to the end of the basics section. 
+* Next we will cover some items that might be new to the average Linux user 
 
 ## In more detail
 ### sshpass
