@@ -31,5 +31,20 @@ This brings us to the end of the basics section. Next we will cover some items t
    * **Cleanliness:** Avoids cluttering your main operating system environment with project-specific tools.
 * The script does the following with the virtual environment:
    * Creates a Python virtual environment in venv/ directory
-   * Installs Python dependencies from requirements.txt
+   * Installs Python dependencies from **requirements.txt**.
+   * The dependencies are primarily Ansible related Python modules which the Ansibile installer scripts will use. (Using Python to use Ansibile).
+
+### ansible-galaxy
+* **Ansibile-galaxy** is already installed as part of Ansible.
+* **Ansible Galaxy** is a command-line tool and online hub used to find, share, and download pre-packaged automation content for Ansible.
+* Installs Ansible collections from requirements.yml.
+* It actually only installs one item: **community.docker**.
+
+### Configuration Files
+* Copies .env.example → .env (if not exists)
+* Copies default_passwords.json.example → default_passwords.json (if not exists)
+
+This brings us to the end of the Pre-Installation routine.
+
+ 
 
