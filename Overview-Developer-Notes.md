@@ -41,3 +41,18 @@ git checkout feature-ubuntu-26.04-support
 > ```bash
 > git switch feature-ubuntu-26.04-support 
 > ```
+
+### Pre Installation
+* The first script that you need to run is the **pre-installation.sh** script.
+* This script prepares the environment for the main script which is called **main.py**.
+* The script is **idempotent** which means you can run it multiple times without breaking things.
+
+> [!NOTE]
+> An operation is **idempotent** if you can run it multiple times and the result is always the same as running it once. The system ends up in the same final state regardless of how many times you apply the operation.
+
+* After the **pre-installation.sh** completed you will be instructed to do the following:
+   * Run: source venv/bin/activate
+   * Run: python3 main.py
+* The first command is important since it puts you in an isolated Python environment which was prepared for you by the **pre-installation.sh** script.
+* This is a powerful feature of Python that allows you to host multiple virtual environments, each with their own specific set of packages and versions of those packages.
+* The one we will use includes the Ansible Python packages which are used by the main Python script.
