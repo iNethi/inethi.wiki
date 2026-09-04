@@ -53,6 +53,13 @@ git checkout feature-ubuntu-26.04-support
 * After the **pre-installation.sh** completed you will be instructed to do the following:
    * Run: source venv/bin/activate
    * Run: python3 main.py
+
+### Setting the environment 
 * The first command is important since it puts you in an isolated Python environment which was prepared for you by the **pre-installation.sh** script.
 * This is a powerful feature of Python that allows you to host multiple virtual environments, each with their own specific set of packages and versions of those packages.
 * The one we will use includes the Ansible Python packages which are used by the main Python script.
+```bash
+source venv/bin/activate
+#The result will give an indication that you are now in the specific virtual environment 
+# Your prompt will be prefixed with the environment name in braces
+(venv) system@inethi-dev:~/inethi$ 
