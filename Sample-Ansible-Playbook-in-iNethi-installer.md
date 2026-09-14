@@ -53,3 +53,7 @@ SERVICES = {
   roles:
     - hello_inethi
 ```
+
+## Ansible Roles
+* An Ansible playbook can call more than one role although with the iNethi installer it is typically just one.
+* A role will contain a ``tasks`` and optional ``files`` folder.
