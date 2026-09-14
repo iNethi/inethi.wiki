@@ -75,3 +75,77 @@ SERVICES = {
   * **folders.yml** - Creates the required folders.
   * **files.yml** - Copy some example files the directory where Nginx will serve the content from.
   * **docker.yml** - Install and set the Nginx docker container up.
+* Contents of ```folders.yml```.
+```yaml
+---
+- name: Create Hello iNethi directory
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0745'
+  with_items:
+    - "{{ DATA_MOUNT }}/hello_inethi"
+    - "{{ DATA_MOUNT }}/hello_inethi/html"
+```
+* Contents of ```files.yml```.
+```yaml
+---
+- name: Copy files to Server
+  copy:
+    src: files/
+    dest: "{{ DATA_MOUNT }}/hello_inethi"
+
+- name: Copy Hello iNethi files to Nginx
+  copy:
+    src: "{{ DATA_MOUNT }}/hello_inethi/generic-hello_inethi"
+    dest: "{{ DATA_MOUNT }}/hello_inethi/html/"
+    remote_src: yes
+
+- name: Set permissions on Nginx volume
+  file:
+    path: "{{ DATA_MOUNT }}/hello_inethi"
+    mode: '0745'
+    recurse: yes
+
+```
+* Contents of ```docker.yml```.
+```yaml
+- name: Start Hello iNethi Docker Container
+  docker_container:
+    name: inethi-hello
+    image: nginx:latest
+    restart_policy: unless-stopped
+    state: started
+    volumes:
+      - "{{ DATA_MOUNT }}/hello_inethi/html/generic-hello_inethi:/usr/share/nginx/html"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.hello_inethi.rule: "Host(`hello.{{ INETHI_LOCAL_DOMAIN }}`)"
+      traefik.http.routers.hello_inethi.entrypoints: "websecure"
+    networks:
+      - name: "{{ BRIDGE }}"
+```
+### files
+* Under the ``files`` folder we have a sub folder called ``generic-hello_inethi``.
+* This folder contains a simple ``index.html`` file.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello iNethi Docker</title>
+</head>
+<body>
+
+    <h1>Hello iNethi Docker!</h1>
+    <p>Welcome to my first iNethi Docker</p>
+
+</body>
+</html>
+
+```
+### Folders recap
+* **roles** -> ``inethi/ansible/roles/hello_inethi``
+  * **tasks** - ``inethi/ansible/roles/hello_inethi/tasks`` - Start with ``main.yml`` which calls other tasks
+  * **files** - ``inethi/ansible/roles/hello_inethi/files`` - Optional and can be used by the tasks.
