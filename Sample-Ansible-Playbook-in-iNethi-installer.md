@@ -38,5 +38,18 @@ SERVICES = {
 
 ## Ansible playbooks folder structure
 *  Under the inethi folder is an ``ansibile`` folder where all the playbooks reside.
-* You need to add a .yml file wich name should match the key in the Python dictionary.
+* You need to add a .yml file which name should match the key in the Python dictionary.
 * In our case the file will be called ``hello_inethi.yml``.
+* The structure of the playbook follows a common pattern where it in turn calls a matching folder under the ``ansible/roles`` folder.
+* In our case the folder will be (complete path) ``inethi/ansible/roles/hello_inethi``.
+
+```yaml
+---
+- name: Set up Hello iNethi
+  hosts: localserver
+  become: true
+  vars_files:
+    - vault/production.yml
+  roles:
+    - hello_inethi
+```
