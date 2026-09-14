@@ -9,7 +9,34 @@ source venv/bin/activate
 python3 main.py
 ```
 * The main.py script presents a list of items that can be installed.
-* They are primarily Docker containers
+* They are primarily Docker containers.
 * Along with the iNethi installation is a Traefik Docker container that serves as the main contact point for network traffic.
 * Other Docker containers include rules that are used by the Traefik container to determine the routing of network traffic.
 * In this page we will introduce a simple **Hello iNethi** Docker container which runs Nginx and will be living under https://hello.inethilocal.net.
+
+## Add a new Ansibile installable item.
+* Edit **main.py** and look for the **SERVICES** variable then add a new item to the list.
+```python
+# Available services
+SERVICES = {
+    'azuracast': 'Azuracast - Self-hosted web radio management',
+    'dnsmasq': 'DNSMasq - DNS server',
+    'jellyfin': 'Jellyfin - Media server',
+    'keycloak': 'Keycloak - Identity and access management',
+    'kiwix': 'Kiwix - Offline Wikipedia reader',
+    'moodle': 'Moodle - Learning management system',
+    'nextcloud': 'Nextcloud - File sharing, backups and collaboration',
+    'radiusdesk': 'RADIUSdesk - Network management',
+    'splash': 'Splash - Captive portal',
+    'wordpress': 'WordPress - build your own website',
+    'open5gs' : 'Open5GS - building and managing your own NR/LTE mobile network',
+    'open5gs_nms' : 'NMS for Open5GS',
+    'hello_inethi' : 'Hello iNethi sample app' #Add our sample app
+}
+```
+* Next we will look at the convention of the Ansibile playbook in terms of files and folders
+
+## Ansible playbooks folder structure
+*  Under the inethi folder is an ``ansibile`` folder where all the playbooks reside.
+* You need to add a .yml file wich name should match the key in the Python dictionary.
+* In our case the file will be called ``hello_inethi.yml``.
