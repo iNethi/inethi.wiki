@@ -57,3 +57,21 @@ SERVICES = {
 ## Ansible Roles
 * An Ansible playbook can call more than one role although with the iNethi installer it is typically just one.
 * A role will contain a ``tasks`` and optional ``files`` folder.
+
+### Tasks
+* The tasks folder will have a **main.yml** file which in turn might call other tasks.
+* Lets look how our **Hello iNethi** playbook tasks look like.
+* Contents of ```main.yml```.
+```yaml
+---
+- name: Create folders for Hello iNethi
+  import_tasks: folders.yml
+- name: Copy files to server
+  import_tasks: files.yml
+- name: Create Hello iNethi docker container
+  import_tasks: docker.yml
+```
+* The main task in turn calls three sub tasks
+  * **folders.yml** - Creates the required folders.
+  * **files.yml** - Copy some example files the directory where Nginx will serve the content from.
+  * **docker.yml** - Install and set the Nginx docker container up.
