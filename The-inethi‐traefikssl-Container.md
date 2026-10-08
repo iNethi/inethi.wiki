@@ -14,5 +14,31 @@
 ```bash
 myapp.com -> Traefik -> myapp container :3000
 api.myapp.com -> Traefik -> api container :8000
-* If you're running Docker/Kubernetes with lots of services that come and go, Traefik saves you hours of config. (This is why the iNethi system uses it)
 ```
+* If you're running Docker/Kubernetes with lots of services that come and go, Traefik saves you hours of config. (This is why the iNethi system uses it)
+### Traefik in Ansible tasks
+* The iNethi installed makes use of Ansible to install selected components.\
+* Most of these components are Docker containers.
+* See the snippet below as a sample from on of the Ansible tasks
+```yaml
+- name: Start Radiusdesk Docker Container
+  docker_container:
+    name: radiusdesk
+    image: dirkvanderwalt/radiusdesk:latest
+    restart_policy: unless-stopped
+    state: started
+    env:
+      PHP_INI_SCAN_DIR: ":/p/gd:/p/sqlite3"
+      PHP.cgi.fix_pathinfo: "1"
+      PHP_SELF: "/index.php"
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.radiusdesk.rule: "Host(`radiusdesk.{{ INETHI_LOCAL_DOMAIN }}`)"
+      traefik.http.routers.radiusdesk.entrypoints: "websecure"
+    networks:
+      - name: "{{ BRIDGE }}"
+```
+
