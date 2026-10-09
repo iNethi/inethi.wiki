@@ -46,12 +46,15 @@ api.myapp.com -> Traefik -> api container :8000
 ## Exploring inethi-traefikssl
 * Docker has a handy command called **docker inspect** to show more info on various aspect of a Docker container.
 ### Docker mounts
-* Docker allows a container to mount certain directories in the container.
+* Docker allows a container to mount certain files or directories that are outside the container to files or directories inside the container.
 * This allows the container's data to be visible from outside the container and also gives the ability to easily back up important data.
-* Data that will typically be a candidate for this are folders containing a database or config files.
-* Here is the inspect command to get the mount points:
+* Folders containing a database or config files are examples of such. 
+* To get the mount points for inethi-traefikssl:
 ```bash
 docker inspect inethi-traefikssl --format '{{json .Mounts}}' | jq
+```
+* Here is the output:
+```bash
 [
   {
     "Type": "bind",
