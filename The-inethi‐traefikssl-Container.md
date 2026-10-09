@@ -17,7 +17,7 @@ api.myapp.com -> Traefik -> api container :8000
 ```
 * If you're running Docker/Kubernetes with lots of services that come and go, Traefik saves you hours of config. (This is why the iNethi system uses it)
 ### Traefik in Ansible tasks
-* The iNethi installed makes use of Ansible to install selected components.\
+* The iNethi installer makes use of Ansible to install selected components.
 * Most of these components are Docker containers.
 * See the snippet below as a sample from on of the Ansible tasks
 ```yaml
