@@ -85,3 +85,6 @@ docker inspect inethi-traefikssl --format '{{json .Mounts}}' | jq
 * In our case the important mount points are the config file **traefik.toml** and the **letsencrypt** folder.
 * **inethi-traefikssl** makes use of  **letsencrypt** (LetsEncrypt) to generate SSL certificates for the valid FQDNs that it was configured for.
 * We will unpack the config file a bit more later in this page, however keep in mind that Traefik works dynamically together with Docker so that the config file does not give an accurate picture of the current routing serup. For that we will ask Traefik directly.
+
+### Docker Network
+* Docker provides a couple of ways to configure and set up the networking of Docker containers.
