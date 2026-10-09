@@ -88,3 +88,141 @@ docker inspect inethi-traefikssl --format '{{json .Mounts}}' | jq
 
 ### Docker Network
 * Docker provides a couple of ways to configure and set up the networking of Docker containers.
+* With the iNethi setup we have the use of a bridge called **inethi-bridge-traefik**.
+* You can see what networks are available in Docker with the following command:
+```bash
+docker network ls
+
+#___This is the output on our system__
+NETWORK ID     NAME                     DRIVER    SCOPE
+fd9dc7d93cc4   bridge                   bridge    local
+364a520ef7b9   docker_open5gs_default   bridge    local
+0d8b3aa905bf   host                     host      local
+e246b1a3917c   inethi-bridge-traefik    bridge    local
+17e0830302a8   none                     null      local
+
+```
+* We can find more detail on the network setup of the **inethi-traefikssl** container with docker inspect.
+```bash
+docker inspect inethi-traefikssl --format '{{json .NetworkSettings.Networks}}' | jq
+
+```
+* This is what our system returns:
+```bash
+{
+  "inethi-bridge-traefik": {
+    "IPAMConfig": null,
+    "Links": null,
+    "Aliases": null,
+    "DriverOpts": null,
+    "GwPriority": 0,
+    "NetworkID": "e246b1a3917c253a3656a1868a56484cc703c5b40da97b9bea46ca8018cbeccf",
+    "EndpointID": "b471e46ed73d3af3f9bb6085bc18b89c695db4a02b64daa65c5ec6e73b4dbefa",
+    "Gateway": "172.18.0.1",
+    "IPAddress": "172.18.0.2",
+    "MacAddress": "f2:f8:03:1c:7b:b3",
+    "IPPrefixLen": 16,
+    "IPv6Gateway": "",
+    "GlobalIPv6Address": "",
+    "GlobalIPv6PrefixLen": 0,
+    "DNSNames": [
+      "inethi-traefikssl",
+      "12a6264599e5"
+    ]
+  }
+}
+
+```
+* We might want to know which others hosts / docker containers are also present on this bridged network.
+* For this there is the **network inspect** command.
+```bash
+docker network inspect inethi-bridge-traefik 
+
+#___ This is the output on our system ___
+
+[
+    {
+        "Name": "inethi-bridge-traefik",
+        "Id": "e246b1a3917c253a3656a1868a56484cc703c5b40da97b9bea46ca8018cbeccf",
+        "Created": "2026-10-06T12:34:51.032481385+02:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "12a6264599e5f6fb5fe81543873532aacff346ec0588d82abc43370594392f7d": {
+                "Name": "inethi-traefikssl",
+                "EndpointID": "b471e46ed73d3af3f9bb6085bc18b89c695db4a02b64daa65c5ec6e73b4dbefa",
+                "MacAddress": "f2:f8:03:1c:7b:b3",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "55be32a7c6d02897276a77a164f47c198383fe652d09afd16301b6ae01e6230c": {
+                "Name": "rdmariadb",
+                "EndpointID": "cd892c0fa7f6866d7e7210c639a3d7d38732399d0ff831d0c8e1dc1ef08b6815",
+                "MacAddress": "2e:34:9a:f7:14:13",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "90d76b2d9cc24b9cca57a284e88ef80db4daed51725db60b2ede09e8f9a6f3ce": {
+                "Name": "radiusdesk",
+                "EndpointID": "1afee59ee5e98968e7ad7118a5f71795a8722f5b7d13d83e53d5aea8a187a973",
+                "MacAddress": "ba:e7:1e:45:4c:b6",
+                "IPv4Address": "172.18.0.6/16",
+                "IPv6Address": ""
+            },
+            "c7e79786ed7364b11c7541aa1f1ac965c121a7820a325d1082f06d6b093820a9": {
+                "Name": "inethi-grafana",
+                "EndpointID": "6eb4efbe9f45c88f2b787dc5da1ccf84cf75f18785d27594ebd04e7c6931f6ba",
+                "MacAddress": "aa:ba:8d:15:0c:b7",
+                "IPv4Address": "172.18.0.7/16",
+                "IPv6Address": ""
+            },
+            "e764c1bef0d85c434b90cda5e815e6b6c0d34f0299e29f2960e003d1eede761b": {
+                "Name": "inethi-prometheus",
+                "EndpointID": "846b310400e2aa885abbf1f8e8d86c97a9df86ca241793200670c0603e941000",
+                "MacAddress": "56:79:2b:31:17:eb",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "ef0eb2b30f849a6d8759e8a1d3087d45351afc14e01d7b00b0563341356f63c0": {
+                "Name": "inethi-influxdb",
+                "EndpointID": "335b68589682388637fdec89419732eb21e43febc0e4a4fd07205a438a4a314e",
+                "MacAddress": "1e:2d:d1:a2:70:c8",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 9,
+                        "DynamicIPsAvailable": 65527
+                    }
+                }
+            }
+        }
+    }
+]
+
+```
