@@ -82,11 +82,11 @@ flowchart TB
 * If you like the Linux shell then you will feel at home inside a Docker container.
 * You can shell into the inethi-traefikssl container with the following command:
 ```bash
-docker exec -it inethi-traefikssl bash
+docker exec -it inethi-traefikssl sh
 ```
 * Sometimes you might need **root** access to the Docker container:
 ```bash
-docker exec -u root -it inethi-traefikssl bash
+docker exec -u root -it inethi-traefikssl sh
 ```
 ## Log output
 * Again if you like the fact that you can check log files to confirm everything works well then Docker containers got you covered.
