@@ -46,6 +46,9 @@ api.myapp.com -> Traefik -> api container :8000
 ## Exploring inethi-traefikssl
 * Docker has a handy command called **docker inspect** to show more info on various aspect of a Docker container.
 ### Docker mounts
+> [!NOTE]  
+> We cover the mount points should you need to tweak the Traefik config and add rules  to the ```/etc/traefik/dynamic``` folder.
+
 * Docker allows a container to mount certain files or directories that are outside the container to files or directories inside the container.
 * This allows the container's data to be visible from outside the container and also gives the ability to easily back up important data.
 * Folders containing a database or config files are examples of such. 
@@ -56,6 +59,14 @@ docker inspect inethi-traefikssl --format '{{json .Mounts}}' | jq
 * Here is the output:
 ```bash
 [
+  {
+    "Type": "bind",
+    "Source": "/mnt/data/traefik/dynamic",
+    "Destination": "/etc/traefik/dynamic",
+    "Mode": "ro",
+    "RW": false,
+    "Propagation": "rprivate"
+  },
   {
     "Type": "bind",
     "Source": "/mnt/data/traefik/traefik.toml",
@@ -87,6 +98,9 @@ docker inspect inethi-traefikssl --format '{{json .Mounts}}' | jq
 * We will unpack the config file a bit more later in this page, however keep in mind that Traefik works dynamically together with Docker so that the config file does not give an accurate picture of the current routing serup. For that we will ask Traefik directly.
 
 ### Docker Network
+> [!NOTE]  
+> We cover the Docker network setup so you can understand the dynamic rules specified in Ansible tasks of the iNethi installer better.
+
 * Docker provides a couple of ways to configure and set up the networking of Docker containers.
 * With the iNethi setup we have the use of a bridge called **inethi-bridge-traefik**.
 * You can see what networks are available in Docker with the following command:
@@ -224,5 +238,48 @@ docker network inspect inethi-bridge-traefik
         }
     }
 ]
+
+```
+### Treafik config file traefik.toml
+* Below is the main config file for Traefik:
+```toml
+[metrics]
+  [metrics.prometheus]
+    buckets = [0.1,0.3,1.2,5.0]
+
+[api]
+  dashboard = true
+
+[providers.docker]
+  exposedByDefault = false
+  
+[providers.file]
+  directory = "/etc/traefik/dynamic"
+  watch = true
+
+[entryPoints.web]
+  address = ":80"
+  [entryPoints.web.http]  # Ensure this table is present
+      [entryPoints.web.http.redirections]
+        [entryPoints.web.http.redirections.entryPoint]
+          to = "websecure"
+          scheme = "https"
+
+
+[entryPoints.websecure]
+  address = ":443"
+  [entryPoints.websecure.http.tls]
+    certResolver = "letsencrypt"
+    [[entryPoints.websecure.http.tls.domains]]
+      main = "inethilocal.net"
+      sans = ["*.inethilocal.net"]
+
+[certificatesResolvers.letsencrypt.acme]
+  storage = "/letsencrypt/acme.json"
+
+
+[serversTransport]
+  insecureSkipVerify = true
+
 
 ```
