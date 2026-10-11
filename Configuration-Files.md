@@ -240,4 +240,23 @@ nms_first_run_password: "testing123"
 
 ```
 
+# production.yml
+* When you run the iNethi installer it creates an encrypted vault file (```vault/production.yml```) which contains the encrypted password values taken either from ```default_passwords.json``` or from the user's interactive input.
+* This file is then decrypted by using the vault password which sits inside the hidden ```.vault_password``` file.
+* You can inspect the contents of the production.yml vault with the following commands:
+```bash
+# List variable names inside (without showing values)
+ansible-vault view ansible/vault/production.yml \
+  --vault-password-file .vault_password | grep -oE '^[a-zA-Z_][a-zA-Z0-9_]*'
 
+# Decrypt to a temp file to inspect (delete afterwards!)
+ansible-vault decrypt ansible/vault/production.yml \
+  --vault-password-file .vault_password \
+  --output /tmp/prod_decrypted.yml
+cat /tmp/prod_decrypted.yml
+shred -u /tmp/prod_decrypted.yml
+
+# Re-encrypt if you edited in place
+ansible-vault encrypt ansible/vault/production.yml \
+  --vault-password-file .vault_password
+```
