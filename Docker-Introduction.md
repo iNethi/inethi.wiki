@@ -1,5 +1,38 @@
 # Working with the Docker containers
-* The docker containers can be seen as a lightweight Linux machine.
+* A Docker container can be seen as a lightweight Linux machine.
+* The iNethi system relies on Docker containers to provide various services.
+* You are thus encouraged to become familiar with the basics of Docker.
+## Start and Stop Docker containers
+### Start all stopped containers
+```bash
+docker start $(docker ps -aq)
+```
+* ```docker ps -aq``` lists the IDs of all containers (running and stopped).
+* ```docker start``` on an already-running container is a no-op, so this is safe.
+### Stop all running containers
+```bash
+docker stop $(docker ps -q)
+```
+* ```docker ps -aq``` lists the IDs of all **running** containers.
+### Docker Restart Policies
+* Restart policies might confuse a new Docker user.
+* If for instance you shut down all the Docker containers from the terminal and then reboot the server, some Docker containers might not show up after the reboot.
+* This is most likely a result of the container's restart policy.
+* There are 4 policies:
+   * **no** - Default. Never restart. If container crashes or server reboots, it stays off.
+   * **on-failure[:max-retries]** - Only restart if it crashed (exit code != 0). Not if you stopped it manually. Good for jobs. Example: --```restart=on-failure:5```
+   * **always** - Always restart. If it crashes, restart it. If server reboots, start it again. Even if you manually stopped it, Docker will start it on reboot.
+   * **unless-stopped** - Same as always, but respects you. If YOU stopped it manually, it stays stopped after a reboot. **This is the one you want 99% of the time for servers.**
+* To see the current Docker container's restart policies:
+```bash
+docker inspect --format='{{.Name}} -> {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
+```
+* To update / change one of those listed:
+```bash
+docker update --restart=unless-stopped YOUR_CONTAINER_NAME
+```
+* Now that we know how to start and stop Docker containers, lets do some more exploring.
+
 ## Who is active?
 * To see which docker containers are running:
 ```bash
