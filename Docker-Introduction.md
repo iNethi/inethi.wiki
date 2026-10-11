@@ -1,5 +1,5 @@
 # Working with the Docker containers
-* A Docker container can be seen as a lightweight Linux machine.
+* A Docker container can be seen as a lightweight Linux virtual machine.
 * The iNethi system relies on Docker containers to provide various services.
 * You are thus encouraged to become familiar with the basics of Docker.
 ## Start and Stop Docker containers
@@ -13,7 +13,7 @@ docker start $(docker ps -aq)
 ```bash
 docker stop $(docker ps -q)
 ```
-* ```docker ps -aq``` lists the IDs of all **running** containers.
+* ```docker ps -q``` lists the IDs of all **running** containers.
 ### Docker Restart Policies
 * Restart policies might confuse a new Docker user.
 * If for instance you shut down all the Docker containers from the terminal and then reboot the server, some Docker containers might not show up after the reboot.
@@ -52,7 +52,7 @@ c7e79786ed73   grafana/grafana:latest             "/run.sh"                47 ho
 12a6264599e5   traefik:latest                     "/entrypoint.sh trae…"   2 days ago     Up 6 hours             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   inethi-traefikssl
 ```
 * The most important Docker container is the **inethi-traefikssl** container.
-* It listens on port 80 and 443 for incoming requests
+* It listens on port 80 and 443 in the Docker host for incoming requests. (```0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp```)
 * It serves as a central point of contact which will then route the traffic to other containers based on the FQDN that was requested.
 * When I request **radiusdesk.inethilocal.net** for instance, the **inethi-traefikssl** container will be routing the traffic to the **radiusdesk** container.
 
