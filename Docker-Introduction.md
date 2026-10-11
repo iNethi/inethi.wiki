@@ -33,6 +33,14 @@ docker update --restart=unless-stopped YOUR_CONTAINER_NAME
 ```
 * Now that we know how to start and stop Docker containers, lets do some more exploring.
 
+## Remove a Docker container
+* Sometimes you might need to re-create an existing Docker container.
+* Remove the selected Docker container e.g. **inethi-splash**.
+```bash
+docker rm -f inethi-splash
+```
+* You can now use the iNethi installer again to re-create the selected container.
+
 ## Who is active?
 * To see which docker containers are running:
 ```bash
