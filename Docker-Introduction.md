@@ -56,6 +56,28 @@ c7e79786ed73   grafana/grafana:latest             "/run.sh"                47 ho
 * It serves as a central point of contact which will then route the traffic to other containers based on the FQDN that was requested.
 * When I request **radiusdesk.inethilocal.net** for instance, the **inethi-traefikssl** container will be routing the traffic to the **radiusdesk** container.
 
+## Docker networks
+* We mentioned the **inethi-traefikssl** container and the ports it listens on.
+* We will cover the container's network setup in more detail on its own dedicated page.
+* However the diagram below shows a high level overview of the Docker bridge network called **inethi-bridge-traefik**
+```mermaid
+flowchart TB
+    Client["🌐 Internet / LAN Client<br/>http://host  •  https://host"]
+
+    subgraph Host["Host Machine"]
+        direction TB
+        HostPort["Host Network<br/>0.0.0.0:80 → :80<br/>0.0.0.0:443 → :443"]
+
+        subgraph Bridge["docker bridge inethi-bridge-traefik (172.17.0.0/16)"]
+            Traefik["📦 inethi-traefikssl<br/>172.17.0.2<br/>listens on :80 and :443"]
+        end
+    end
+
+    Client -->|":80 / :443"| HostPort
+    HostPort -->|"iptables NAT"| Traefik
+
+```
+
 ## Shell access
 * If you like the Linux shell then you will feel at home inside a Docker container.
 * You can shell into the inethi-traefikssl container with the following command:
