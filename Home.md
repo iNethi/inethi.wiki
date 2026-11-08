@@ -39,7 +39,7 @@ Please select one of the following starting points:
 ## Important background knowledge
 Make sure you understand the following technologies and concepts
 * [Docker introduction](https://github.com/iNethi/inethi/wiki/Docker-Introduction)
-* [Traefik reverse proxy](https://github.com/iNethi/inethi/wiki/The-inethi-traefikssl-Container)
+* [Traefik reverse proxy](https://github.com/iNethi/inethi/wiki/The-inethi%E2%80%90traefikssl-Container) 
 * [HTTPS FQDNs and DNS](https://github.com/iNethi/inethi/wiki/HTTPS-FQDN-DNS)
 
 ## Installing iNethi
