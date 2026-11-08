@@ -1,6 +1,8 @@
 # Prepare DNS for LetsEncrypt
 * If you deploy the iNethi platform on a public server you will need to issue a wildcard certificate for various FQDNs the server will host.
 * This document can be used as a reference to show the steps we took to obtain a wildcard certificate for the **inethi-test.online** domain.
+* Let's Encrypt requires you to prove ownership or control of the domain using a **DNS-01** challenge.
+* Unlike ordinary certificates, wildcard certificates cannot be validated using the **HTTP-01** challenge (placing a file on your web server).
 * The steps can be grouped into the following primary actions.
    * Ensure the domain you want to obtain is available and affordable. 
    * Use a provider that allows you to manage the domain / Zone using an API.
