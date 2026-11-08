@@ -1,6 +1,5 @@
 # Welcome to the iNethi wiki!
 
-
 ## Items that can be deployed
 ### Always included
 | Component        | Short description   | URL to reach it (local deployments)  |
@@ -43,6 +42,7 @@ Make sure you understand the following technologies and concepts
 * [HTTPS FQDNs and DNS](https://github.com/iNethi/inethi/wiki/HTTPS-FQDN-DNS)
 
 ## Installing iNethi
+* Public server? [First do DNS for LetsEncrypt](https://github.com/iNethi/inethi/wiki/Overview-Developer-Notes)
 * [Installing iNethi system](https://github.com/iNethi/inethi/wiki/Overview-Developer-Notes)
 
 ## Developer Notes
