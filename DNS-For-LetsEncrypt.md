@@ -1,6 +1,12 @@
 # Prepare DNS for LetsEncrypt
-* If you deploy the iNethi platform on a public server you will need to issue a wildcard certificate for various FQDNs the server will host.
-* This document can be used as a reference to show the steps we took to obtain a wildcard certificate for the **inethi-test.online** domain.
+## Introduction
+* Most of the services of the iNethi platform can be reached through a FQDN over a secure web interface.
+* This is done through the **Traefik** reverse proxy.
+* If you deploy the iNethi platform on a public server you will need to issue a wildcard certificate to cover the various FQDNs that the server answers to.
+* The steps in this discussion is so that Traefik, which uses LetsEncrypt in turn, can provide secure communications to the FQDNs.
+## Scope of the discussion
+* Use this document as a reference.
+* It shows the steps we took to obtain a wildcard certificate for the **inethi-test.online** domain.
 * Let's Encrypt requires you to prove ownership or control of the domain using a **DNS-01** challenge.
 * Unlike ordinary certificates, wildcard certificates cannot be validated using the **HTTP-01** challenge (placing a file on your web server).
 * The steps can be grouped into the following primary actions.
