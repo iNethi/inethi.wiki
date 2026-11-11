@@ -43,7 +43,7 @@ Make sure you understand the following technologies and concepts
 
 ## Installing iNethi
 * [DNS for LetsEncrypt](https://github.com/iNethi/inethi/wiki/DNS-For-LetsEncrypt) (for a public server)
-* [Wireguard VPN](https://github.com/iNethi/inethi/wiki/DNS-For-LetsEncrypt) (public network with local network setups)
+* [Wireguard VPN](https://github.com/iNethi/inethi/wiki/Wireguard-VPN) (public network with local network setups)
 * [Installing iNethi system](https://github.com/iNethi/inethi/wiki/Overview-Developer-Notes)
 
 ## Developer Notes
