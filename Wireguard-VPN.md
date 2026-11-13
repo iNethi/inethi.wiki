@@ -39,5 +39,148 @@
 sudo apt update
 sudo apt install wireguard -y
 ```
+* Create the private and public key pair for the server. Keep the private key secure.
+```bash
+# Generate private key
+wg genkey | sudo tee /etc/wireguard/server_private.key
+# Derive public key
+sudo cat /etc/wireguard/server_private.key | wg pubkey | sudo tee /etc/wireguard/server_public.key
+# Restrict permissions
+sudo chmod 600 /etc/wireguard/server_private.key
+```
+* Note down the output of the public key command. You will need it for the laptop configuration.
+* Identify your server's main network interface name:
+```bash
+ip route show default | awk '{print $5; exit}'
+#Our VPS server's is eth0
+```
+* create the config file at **/etc/wireguard/wg0.conf**
+```INI
+[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = <PASTE_SERVER_PRIVATE_KEY_HERE>
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PreDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+```
+* Allow the server to forward traffic from the VPN to the internet
+```bash
+# Enable IP forwarding persistently
+echo "net.ipv4.ip_forward = 1" | sudo tee /etc/sysctl.d/99-wireguard.conf
+sudo sysctl -p /etc/sysctl.d/99-wireguard.conf
+```
+* Start the service manually
+```bash
+sudo wg-quick down wg0 
+sudo wg-quick up wg0
+```
+* Check its status
+```bash
+sudo wg show
+#It should show something like this:
+interface: wg0
+  public key: KBMoC7d2OR4yF8sWNIm5EpV8ArhY0XEe4NLk37GY7yE=
+  private key: (hidden)
+  listening port: 51820
+```
+* To make the service start up automatically after a reboot
+```bash
+sudo systemctl enable wg-quick@wg0
+ 
+# 1. Bring down the manual one
+sudo wg-quick down wg0
+ 
+# 2. Let systemd start it cleanly
+sudo systemctl restart wg-quick@wg0
+sudo systemctl status wg-quick@wg0
+ 
+# 3. Check
+sudo wg show
+```
+* You Wireguard server should now be installed and running.
+* It does not yet have any clients defined.
+* This will be covered in the next section
 
+## Client Setup (iNethi local server install)
+* On the client machine do the following.
+* Install Wireguard
+```bash
+sudo apt update
+sudo apt install wireguard -y
+```
+* Generate the keys on the iNethi local server
+```bash
+wg genkey | tee client_private.key | wg pubkey > client_public.key
+```
+* Note down the output of the public key command. You will need to paste this back into the server.
+
+### Back to the iNethi public server
+* Edit the server config file
+```bash
+sudo vi /etc/wireguard/wg0.conf
+```
+* Append the following peer block at the bottom.
+* Replace <PASTE_CLIENT_PUBLIC_KEY_HERE> with the key you generated on the iNethi local server.
+
+```INI
+[Peer]
+PublicKey = <PASTE_CLIENT_PUBLIC_KEY_HERE>
+AllowedIPs = 10.8.0.2/32
+
+```
+*  Save and exit, then restart the server service to apply the change:
+```bash
+sudo systemctl restart wg-quick@wg0
+```
+### Create the Client Configuration File
+* Back on your client machine, create the config file at **/etc/wireguard/wg0.conf**.
+* Paste your client private key, and the server public key you generated at the beginning of the document.
+```ini
+[Interface]
+Address = 10.8.0.2/24
+PrivateKey = <PASTE_CLIENT_PRIVATE_KEY_HERE>
+# Activate DNS if you want everything through the tunnel
+#DNS = 1.1.1.1
+ 
+[Peer]
+PublicKey = <PASTE_SERVER_PUBLIC_KEY_HERE>
+Endpoint = 2.29.106.78:51820
+#If ALL traffic needs to go through the tunnel
+#AllowedIPs = 0.0.0.0/0
+AllowedIPs = 10.8.0.0/24
+PersistentKeepalive = 25
+```
+> [!TIP]
+> 1. AllowedIPs = 0.0.0.0/0 routes all your client's internet traffic through the server. 
+> 1. If you only want to access the server's private network, you can narrow this down (e.g., to 10.8.0.0/24).
+
+* Start the VPN on your client
+```bash
+sudo wg-quick up wg0
+```
+* To make the service start up automatically after a reboot 
+```bash
+sudo systemctl enable wg-quick@wg0
+ 
+# 1. Bring down the manual one
+sudo wg-quick down wg0
+ 
+# 2. Let systemd start it cleanly
+sudo systemctl restart wg-quick@wg0
+sudo systemctl status wg-quick@wg0
+ 
+# 3. Check
+sudo wg show
+```
+* Confirm that the client and server can ping each other:
+```bash
+#From the server:
+ping 10.8.0.2
+#From the client:
+ping 10.8.0.1
+```
+* You should now have a working Wireguard setup with a client and server.
+
+> [!CAUTION]
+> 1. If your cloud provider (like AWS, Azure, or Google Cloud) has an external firewall or security group, you must also allow UDP port 51820 inbound in their web console.
 
