@@ -42,9 +42,23 @@ Make sure you understand the following technologies and concepts
 * [inethilocal.net](https://github.com/iNethi/inethi/wiki/HTTPS-FQDN-DNS)
 
 ## Installing iNethi
+
+### Public Server - Prep
+
 * [DNS for LetsEncrypt](https://github.com/iNethi/inethi/wiki/DNS-For-LetsEncrypt) (for a public server)
 * [Wireguard VPN](https://github.com/iNethi/inethi/wiki/Wireguard-VPN) (public network with local network setups)
+
+### Public and local installs
+
+* [Config Files](https://github.com/iNethi/inethi/wiki/Configuration-Files)
 * [Installing iNethi system](https://github.com/iNethi/inethi/wiki/Overview-Developer-Notes)
+* [Installing Backend API](https://github.com/iNethi/inethi/wiki/Install-Backend)
+
+## Configuring iNethi
+
+* [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
+* [RADIUSdesk and Open5GS-NAS](https://github.com/iNethi/inethi/wiki/RADIUSdesk-Open5GSNAS)
+* [Backend in more detail](https://github.com/iNethi/inethi/wiki/Backend-Detail)
 
 ## Developer Notes
 * Some developer notes can be found in the following links
