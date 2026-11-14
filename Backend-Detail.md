@@ -1,6 +1,6 @@
 # Keycloak, RADIUSdesk and Backend
 ## Introduction
-* This page will cover the cluster iNethi components **Keycloak** and **RADIUSdesk** and **Backend**.
+* This page will cover the cluster iNethi components **Keycloak**, **RADIUSdesk** and **Backend**.
 * The order of installation is important and will require you to install and have **Keycloak** and **RADIUSdesk** running before installing **Backend**.
 * You will need to first set some items up in **RADIUSdesk** and will also need to get information from **Keycloak** that is required by **Backend**.
 * This will all be covered in this page.
@@ -8,7 +8,7 @@
 
 
 ## Keycloak
-## Keycloak basics
+### Keycloak basics
 * Keycloak is an open-source identity and access management tool.
 * iNethi uses Keycloak as the central user and password store.
 * Backend which is a Django app is integrated with Keycloak in such a way that the identity and access management is taken care of by Keycloak.
