@@ -72,6 +72,17 @@ ENABLE_SSL_STRICT=true
 > [!IMPORTANT]  
 > It seems very little of these variables are used by the installer and duplicates are defined in ```ansible/group_vars/all.yml``` which are the actual ones used by the installer.
 
+## Variables you might need to change in .env
+* This file only have one variable that will need to be changed on a public server deployment.
+* If you deploy iNethi on a public server, you need to specify the domain instead of ```inethilocal.net```.
+* The domain also needs to be set-up.
+* We have a dedicated Wiki page describing the procedure which can be used as reference.
+
+```bash
+# Domain Configuration
+INETHI_LOCAL_DOMAIN=inethilocal.net
+```
+
 # default_passwords.json
 * This file contains default passwords which are substituted inside ```ansible/group_vars/all.yml```.
 * They can also be directly referenced inside Ansible tasks.
@@ -238,7 +249,38 @@ nms_user: "{{ ansible_user }}"
 nms_cookie_secure: "false"
 nms_first_run_password: "testing123"
 
+# Set this to true when it is an online server (instead of local)
+# Set this to false when it is a local server
+INETHI_ONLINE: false
+
+# HETZNER_API_TOKEN
+LETSENCRYPT_DNS_01_PROVIDER : "hetzner"
+LETSENCRYPT_DNS_01_EMAIL    : "your_email_here@gmail.com"
+LETSENCRYPT_DNS_01_API_TOKEN: "YOUR_TOKEN_HERE"
+
 ```
+
+## Variables you might need to change in all.yml
+
+### Install on public server
+* You need to make sure the following is set when deploying iNethi on a public server.
+* Use the following as reference and adapt to your environment.
+```bash
+
+INETHI_LOCAL_DOMAIN: "YOUR_DOMAIN_HERE"
+
+# Set this to true when it is an online server (instead of local)
+# Set this to false when it is a local server
+
+INETHI_ONLINE: true
+
+# HETZNER_API_TOKEN
+LETSENCRYPT_DNS_01_PROVIDER : "hetzner"
+LETSENCRYPT_DNS_01_EMAIL    : "your_email_here@gmail.com"
+LETSENCRYPT_DNS_01_API_TOKEN: "YOUR_TOKEN_HERE"
+
+```
+
 
 # production.yml
 * When you run the iNethi installer it creates an encrypted vault file (```vault/production.yml```) which contains the encrypted password values taken either from ```default_passwords.json``` or from the user's interactive input.
