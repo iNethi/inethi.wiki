@@ -283,3 +283,16 @@ docker network inspect inethi-bridge-traefik
 
 
 ```
+
+## Incoming requests to Traefik
+
+* When there is an incoming request to port 443 on which Traefik is listening, it will look at the FQDN in the header to determine with which certificate it should proceed.
+* For that to work two items has to be in place:
+  1. A valid service running that matches the FQDN e.g. radiusdesk.inethilocal.net. This will typically be a Docker container but is not limited to only Docker containers and is determined by a rule set in the Traefik config file.
+  1. A valid certificate matching the FQDN. We use Lets Encrypt to take care of this automatically.
+
+### When there is no match
+* When there is no match, Treafik will reply with the following:
+```html
+404 page not found
+``` 
