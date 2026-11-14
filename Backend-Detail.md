@@ -15,5 +15,23 @@
 * There are a couple of items that is required to be set up in Keycloak first so that Backend Django app can communicate with Keycloak via the API.
 * When you install Keycloak using the iNethi installer, those items are added for you by the Ansibile installer using the Kecloak API.
 * We will however cover them here so you know about them and why they are present. 
+
+### Keycloak Web UI
+
+* You should be able to reach the Keycloak service under https://keycloak.inethilocal.net or using the FQDN on the public iNethi install.
+* The admin username and password is set up during install and is taken form the ```default_passwords.json``` file.
+* The username is ```admin``` and the password is the value of:
+```JSON
+ "vault_conf_master_password": "CHANGE_ME_CONF_MASTER_PASSWORD",
+```
+* This snippet shows the default value.
+
+### Keycloak Docker container
+
+* In the event where you can't reach the Keycloak Web UI you can use the following commands issued from the shell of the machine hosting the Keycloak containers.
+
+### Prepare Keycloak manually for Backend
+
+### Variables used by Backend install script
  
 
