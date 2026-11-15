@@ -56,9 +56,9 @@ Make sure you understand the following technologies and concepts
 
 ## Configuring iNethi
 
-* [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
+* [Keycloak, RADIUSdesk and Backend](https://github.com/iNethi/inethi/wiki/Backend-Detail)
 * [RADIUSdesk and Open5GS-NAS](https://github.com/iNethi/inethi/wiki/RADIUSdesk-Open5GSNAS)
-* [Backend in more detail](https://github.com/iNethi/inethi/wiki/Backend-Detail)
+* [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
 
 ## Developer Notes
 * Some developer notes can be found in the following links
