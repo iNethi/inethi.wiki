@@ -57,7 +57,67 @@ docker restart  inethi-keycloak-postgres
 ```
 
 ### Prepare Keycloak manually for Backend
+* Although these steps should have already been taken care of by the Ansible installer we mention them here for completeness
+* Backend will be interacting with Keycloak as one of two types of users.
+  1. Through an **admin user** with special rights do to actions like adding, editing or deleting new users.
+  1. As a registered iNethi user that logged in on Backend.
+* These are all done using the Keycloak API
+```JavaScript
+Your Backend (localhost:8000)
+|
+|-- KEYCLOAK_OPENID (inethi-backend-client)
+|   -> User sends token from frontend -> "Is this real? Who is it?"
+|
+|-- KEYCLOAK_CONNECTION (inethi user + inethi-backend-client)
+    -> Backend needs to create a new user -> "Log in as inethi, who has manage-users role, and create them"
+```
+* Log into the Keycloak GUI and do the following
+
+
+1. Create a new realm called ```inethi-services```.
+   1. Dropdown top left has a **Create Realm** button in the drop down options.
+1. Ensure you are in this realm and then create a user with the following detail:
+   1. username ```inethi``` 
+   1. password ```iNethi2023#```
+   1. email ```inethi@inethi.com```
+   1. First name ```iNethi```
+   1. Last name ```official```
+   1. Ensure email verification is set to off
+1. This will be the admin user used to manage other normal iNethi users. Take care to provide all the fields else the user can not fulfill the admin role.
+1. Edit this newly created user and navigate to the **Role mapping** tab so we can give it admin rights.
+   * ```realm-management``` create-client
+   * ```realm-management``` manage-clients
+   * ```realm-management``` view-clients
+   * ```realm-management``` manage-users
+1. Navigate to **Clients** and create a client with the following details:
+   * Type: ```OpenID Connect```
+   * Client ID: ```inethi-backend-client```
+   * Name: ```inethi-backend-client```
+   * Client authentication: ```on```
+   * Authorization: ```on```
+   * AUthentication flow: ```standard flow, direct access grants, service account roles```
+   * Home URL: ```http://localhost:8000```
+   * Valid redirect URIs: ```http://localhost:8000/*```
+   * Valid post logout redirect URIs: ```+```
+   * Web origins: ```+```
+1. Navigate to **Credentials** on the client and copy the **Client Secret** somewhere where you can reach it. You will need it when you install Backend as the KEYCLOAK_CLIENT_SECRET varialbe in the .env file.
 
 ### Variables used by Backend install script
- 
-
+* The Backend install script source an ```.env``` file which has some Keycloak specific variables defined.
+```bash
+# Keycloak config
+# Don't think these are used ....
+KEYCLOAK_MASTER_ADMIN="admin"
+KEYCLOAK_MASTER_ADMIN_PASSWORD="CHANGE_ME_CONF_MASTER_PASSWORD"
+KEYCLOAK_FRONTEND_CLIENT_ID="inethi-frontend-client"
+# These are used
+# Keycloak Realm
+KEYCLOAK_REALM="inethi-services"
+# Keycloak admin user
+KEYCLOAK_ADMIN="inethi"
+KEYCLOAK_ADMIN_PASSWORD="iNethi2023#"
+# Keycloak client detail
+KEYCLOAK_URL="http://inethi-keycloak:8080"
+KEYCLOAK_BACKEND_CLIENT_ID="inethi-backend-client"
+KEYCLOAK_CLIENT_SECRET="REPLACE_WITH_YOUR_SECRET"
+```
