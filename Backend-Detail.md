@@ -26,9 +26,35 @@
 ```
 * This snippet shows the default value.
 
-### Keycloak Docker container
+### Keycloak Docker containers
 
-* In the event where you can't reach the Keycloak Web UI you can use the following commands issued from the shell of the machine hosting the Keycloak containers.
+* In the event where you can't reach the Keycloak Web UI, you can use the following commands issued from the shell of the machine hosting the Keycloak containers.
+
+```bash
+
+#---- Keycloak ---
+
+#shell into the container:
+docker exec -u root -it inethi-keycloak sh
+
+# Check the logs:
+docker logs inethi-keycloak --tail 20 -f
+
+# Restart the container
+docker restart inethi-keycloak
+
+#---- Keycloak Postgress DB ---
+
+#shell into the container:
+docker exec -u root -it inethi-keycloak-postgres sh
+
+# Check the logs:
+docker logs inethi-keycloak-postgres --tail 20 -f
+
+# Restart the container
+docker restart  inethi-keycloak-postgres
+
+```
 
 ### Prepare Keycloak manually for Backend
 
