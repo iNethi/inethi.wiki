@@ -121,3 +121,63 @@ KEYCLOAK_URL="http://inethi-keycloak:8080"
 KEYCLOAK_BACKEND_CLIENT_ID="inethi-backend-client"
 KEYCLOAK_CLIENT_SECRET="REPLACE_WITH_YOUR_SECRET"
 ```
+
+## Backend
+### Starting point
+* We assume you installed Backend using the following instructions:
+   * [Install instructions for Backend](https://github.com/iNethi/inethi/wiki/Install-Backend)
+
+### API test
+* We will do a simple API call to create a user on Backend
+* If it is successful we should see:
+   * A new user under the **Core** -> **User* items.
+   * A new user added to the Keycloak realm users list.
+* Open the following URLs. (Substitute the FQDN to match that of your server)
+   * Backend API: https://backend.inethilocal.net/api/v1/user/create/
+   * Alternative Backend API: https://backend.inethilocal.net/api/v1/docs/#/user/user_create_create
+   * Admin interface of Backend: https://backend.inethilocal.net/admin/core/user/
+   * Keycloak interface: https://keycloak.inethilocal.net/
+* On the Backend API create a user by using the following JSON as refrence:
+```JSON
+{
+    "email": "remove_me@gmail.com",
+    "username": "remove_me",
+    "first_name": "Remove",
+    "last_name": "me",
+    "phone_number": "0722345940",
+    "radiusdesk_username": "",
+    "radiusdesk_password": "",
+    "imsi": "",
+    "product_id_data": "",
+    "product_id_cents": "",
+    "password": "testing123",
+    "imsi_four": "",
+    "carrier_name": "",
+    "network_type": "",
+    "mobile_network_code": "",
+    "mobile_country_code": "",
+    "ip_address": ""
+}
+```
+* Submit it and refresh the other screens to confirm the user was created.
+#### API screenshot
+<img width="717" height="612" alt="api_basic_created" src="https://github.com/user-attachments/assets/89bbd4a1-93ff-4524-8989-2d4410cd7bac" />
+
+#### Admin screenshot
+<img width="1073" height="584" alt="admin_basic_created" src="https://github.com/user-attachments/assets/5ff40a55-5987-4ec9-88ef-d4c8f7e6135f" />
+
+#### Keycloak screenshot
+
+<img width="1707" height="493" alt="keycloak_basic_created" src="https://github.com/user-attachments/assets/703ad064-bfa7-41b5-a42f-5bbb27e69033" />
+
+### Remove the user
+* If you decide to delete the user it is a two step process
+   1. Use the Django admin interface and the delete the user.
+   1. Use the Keycloak GUI and delete the user.
+
+> [!IMPORTANT]
+> * Keep the ```imsi_four``` and ```ip_address``` fields empty during this test.
+> * We will cover them in a dedicated page where we will discuss Backend and RADIUSdesk integration.
+ 
+* This brings us to the end of the configuration of Keycloak and Backend. 
+* The next recommended step would be to configure Backend and RADIUSdesk.
