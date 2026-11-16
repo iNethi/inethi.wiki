@@ -32,7 +32,8 @@ Make sure you understand the following technologies and concepts
 
 ## Configuring iNethi
 
-* [Keycloak, RADIUSdesk and Backend](https://github.com/iNethi/inethi/wiki/Backend-Detail)
+* [Keycloak and Backend](https://github.com/iNethi/inethi/wiki/Backend-Detail)
+* [Backend and RADIUSdesk](https://github.com/iNethi/inethi/wiki/Backend-RADIUSdesk)
 * [RADIUSdesk and Open5GS-NAS](https://github.com/iNethi/inethi/wiki/RADIUSdesk-Open5GSNAS)
 * [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
 
