@@ -2,6 +2,11 @@
 ## Introduction
 * Backend allows interaction with multiple RADIUSdesk servers.
 * When a user registers on Backend there is the option to add / associate one or more RADIUSdesk users with the Backend user.
+* Our aim is to have a working setup where a user:
+   * Download the iNethi Mobile App
+   * Register as a user on iNethi Backend
+   * Add / associate RADIUSdesk users that will be used for Internet connectivity.
+   * Purchase data top-ups for the RADIUSdesk users.
 * For this to work smoothly there is an initial setup and configuration required.
 * We will cover the procedure on this page.
 
