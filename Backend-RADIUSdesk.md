@@ -23,4 +23,14 @@
 * RADIUSdesk has an API for third party systems to interact with it.
 * Backend makes use of this API to interact with RADIUSdesk
 
+## RADIUSdesk for Open5GS-NAS
+* We have to do some initial configuration on RADIUSdesk to work with Open5GS-NAS.
+* Use this as a reference for your own setup.
+* We will do the following:
+   * Create the ```Open5GS``` Cloud using the Wizard.
+   * Create three Profiles with different bandwidth limits that make use of Data Top-Ups. 
+   * Jot down the ids of the Cloud, Realm and Profiles for us to use later when we populate Backend with JSON data.
+
+## Add RADIUSdesk info to Backend 
+
 ## Backend can interact with RADIUSdesk 
