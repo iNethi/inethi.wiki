@@ -1,0 +1,26 @@
+# Configure Backend and RADIUSdesk
+## Introduction
+* Backend allows interaction with multiple RADIUSdesk servers.
+* When a user registers on Backend there is the option to add / associate one or more RADIUSdesk users with the Backend user.
+* For this to work smoothly there is an initial setup and configuration required.
+* We will cover the procedure on this page.
+
+### Mobile app, Backend and RADIUSdesk
+* iNethi has a mobile app that allows a user to register on Backend.
+* It also allows a user to add / associate RADIUSdesk users using the mobile app.
+* After such an association, the app also allows for the user to top-up the RADIUSdesk user's data using an online payment system.
+* These items will be covered during the final part of the discussion on this page.
+
+## Basics of RADIUSdesk
+* RADIUSdesk segment by Clouds.
+* A RADIUSdesk system consists of one or more clouds.
+* Inside a cloud we have the following items:
+   * Realms
+   * Profiles
+   * Permanent Users
+   * RADIUS Clients
+* A Permanent User has to belong to a Realm and a Profile.
+* RADIUSdesk has an API for third party systems to interact with it.
+* Backend makes use of this API to interact with RADIUSdesk
+
+## Backend can interact with RADIUSdesk 
