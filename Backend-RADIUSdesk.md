@@ -64,6 +64,16 @@
 <img width="1364" height="861" alt="profile" src="https://github.com/user-attachments/assets/5a3bd2da-e7ad-4494-b94c-58b7a4dde5b2" />
 <img width="984" height="465" alt="profile_id" src="https://github.com/user-attachments/assets/0982cbd9-07a8-45c3-8d24-be81ea86f39b" />
 
+### Jotted down info for JSON file
+
+| **Item**  | **id** |
+| ------------- | ------------- |
+| Cloud  Open5GS | 26  |
+| Realm Open5GS  | 21  |
+| Profile DATA-1M-UP-5M-DOWN  | 55  |
+| Profile DATA-5M-UP-25M-DOWN  | 56  |
+| Profile DATA-10M-UP-50M-DOWN  | 57  |
+
 ## Add RADIUSdesk info to Backend
 
 > [!IMPORTANT]
