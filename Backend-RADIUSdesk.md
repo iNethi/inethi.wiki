@@ -34,7 +34,11 @@
 * We will do the following:
    * Create the ```Open5GS``` Cloud using the Wizard.
    * Create three Profiles with different bandwidth limits that make use of Data Top-Ups. 
-   * Jot down the ids of the Cloud, Realm and Profiles for us to use later when we populate Backend with JSON data.
+   * Jot down the **ids** of the Cloud, Realm and Profiles for us to use later when we populate Backend with JSON data.
+
+## Cloud ##
+* When you use the Wizard to create a cloud, the name of the cloud, realm and profiles are all derived from the Cloud name you provide.
+* If you want to find the **id** of the cloud 
 
 ## Add RADIUSdesk info to Backend 
 
