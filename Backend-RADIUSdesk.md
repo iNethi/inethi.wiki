@@ -37,8 +37,19 @@
    * Jot down the **ids** of the Cloud, Realm and Profiles for us to use later when we populate Backend with JSON data.
 
 ## Cloud ##
-* When you use the Wizard to create a cloud, the name of the cloud, realm and profiles are all derived from the Cloud name you provide.
-* If you want to find the **id** of the cloud 
+* When you use the Wizard to create a Cloud, the name of the Cloud, Realm and Profiles are all derived from the name you provide.
+* If you want to find the **id** of the Cloud, navigate to ``Other -> Clouds``.
+* See screenshot below:
+
+## Realm ##
+* In our case the Wizared created the Open5GS Realm.
+* We need to make one small tweak.
+* Edit the Realm and **clear** the ```Add suffix when creating permanent users``` checkbox.
+* If you want to discover the **id** of the Realm, there is hidden column on the grid that can be displayed.
+* See screenshot below:
+
+## Profiles ##
+
 
 ## Add RADIUSdesk info to Backend 
 
