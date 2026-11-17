@@ -64,8 +64,118 @@
 <img width="1364" height="861" alt="profile" src="https://github.com/user-attachments/assets/5a3bd2da-e7ad-4494-b94c-58b7a4dde5b2" />
 <img width="984" height="465" alt="profile_id" src="https://github.com/user-attachments/assets/0982cbd9-07a8-45c3-8d24-be81ea86f39b" />
 
+## Add RADIUSdesk info to Backend
 
+> [!IMPORTANT]
+> This might change in future
+* The  ```inethi-backend-v1``` container mounts the directory where it was installed from as a read/write folder.
+* To discover where that directory is, issue the following command:
+```bash
+docker inspect inethi-backend-v1 --format '{{json .Mounts}}' | jq
+# This is the reply on our server
+[
+  {
+    "Type": "bind",
+    "Source": "/home/system/internal-01/backend-internal/inethi",
+    "Destination": "/inethi",
+    "Mode": "rw",
+    "RW": true,
+    "Propagation": "rprivate"
+  }
+]
+```
+* Backend contains a few helper scripts that can be used to populate the database tables from a JSON file.
+* We need to know the folder where to copy our JSON file to in order to be used by the helper script.
+* There is a ```sample_radiusdesk_config.json``` file which we used as reference together with the information we collected when we configured RADIUSdesk for our own system's JSON file.
+* See example below and take note that we specify the ```radius_desk_id``` field each time for the Cloud, Realm and Profiles each time.
+* This was the values we jotted down from RADIUSdesk.
+```JSON
+[
+  {
+    "name": "RADIUSdesk Open5GS Instance",
+    "base_url": "https://radiusdesk.inethi-test.online",
+    "username": "root",
+    "password": "admin",
+    "accepts_crypto": true,
+    "administrators": [],
+    "clouds": [
+      {
+        "name": "Open5GS",
+        "radius_desk_id": 26,
+        "realms": [
+          {
+            "name": "Open5GS",
+            "radius_desk_id": 21,
+            "profiles": [
+              {
+                "name": "DATA-1M-UP-5M-DOWN",
+                "radius_desk_id": 55,
+                "data_limit_enabled": true,
+                "data_limit_gb": 5.0,
+                "data_limit_reset": "never",
+                "speed_limit_enabled": true,
+                "speed_limit_mbs": 5.0,
+                "limit_session_enabled": false,
+                "session_limit": 0,
+                "cost": 0.0
+              },
+              {
+                "name": "DATA-5M-UP-25M-DOWN",
+                "radius_desk_id": 56,
+                "data_limit_enabled": true,
+                "data_limit_gb": 5.0,
+                "data_limit_reset": "never",
+                "speed_limit_enabled": true,
+                "speed_limit_mbs": 5.0,
+                "limit_session_enabled": false,
+                "session_limit": 0,
+                "cost": 0.0
+              },
+              {
+                "name": "DATA-10M-UP-50M-DOWN",
+                "radius_desk_id": 57,
+                "data_limit_enabled": true,
+                "data_limit_gb": 5.0,
+                "data_limit_reset": "never",
+                "speed_limit_enabled": true,
+                "speed_limit_mbs": 5.0,
+                "limit_session_enabled": false,
+                "session_limit": 0,
+                "cost": 0.0
+              }              
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+* We called our file ```radiusdesk_config.json``` and copied it to the ```/home/system/internal-01/backend-internal/inethi``` folder.
+* Then we shell into the Docker container and run our helper script:
 
-## Add RADIUSdesk info to Backend 
+```
+ docker exec -it inethi-backend-v1 sh
+/inethi $ python manage.py create_radiusdesk_from_json radiusdesk_config.json 
+Created RADIUSdesk instance: RADIUSdesk Open5GS Instance
+Created cloud: Open5GS
+Created realm: Open5GS
+Created profile: DATA-1M-UP-5M-DOWN
+Created profile: DATA-5M-UP-25M-DOWN
+Created profile: DATA-10M-UP-50M-DOWN
 
+==================================================
+SUMMARY
+==================================================
+
+Created/Found 6 objects:
+  Profile: DATA-1M-UP-5M-DOWN (created)
+  Profile: DATA-5M-UP-25M-DOWN (created)
+  Profile: DATA-10M-UP-50M-DOWN (created)
+  Realm: Open5GS (created)
+  Cloud: Open5GS (created)
+  Instance: RADIUSdesk Open5GS Instance (created)
+
+All RADIUSdesk objects created successfully!
+```
 ## Backend can interact with RADIUSdesk 
