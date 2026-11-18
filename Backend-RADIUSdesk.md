@@ -221,3 +221,18 @@ RD_USERNAME_PREFIX='OPN5G_'
    * A user registers using the iNethi mobile app and provides the last 4 digits of their IMSI number.
    * A user wants to add / associate more IMSI numbers to their iNethi account, again using the iNethi mobile app.
 * We will simulate it here using the Backend API interface.
+
+
+> [!IMPORTANT]
+> * After you made changes to the ```.env``` file, you need to build the docker container again
+> * change to the directory where you checked out the Backend code
+> * Issue the following commands
+> ```bash
+> docker compose -f docker-compose-prod.yml down
+> docker compose -f docker-compose-prod.yml up
+> ```
+
+### Simulating user registration
+* We will simulate a user registration while looking at the Backend docker's feedback to see if it automatically added the associated RADIUSdesk user.
+* We go to the Backend API Interface to create a user: https://backend.inethilocal.net/api/v1/user/create/
+* 
