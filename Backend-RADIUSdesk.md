@@ -188,4 +188,36 @@ Created/Found 6 objects:
 
 All RADIUSdesk objects created successfully!
 ```
-## Backend can interact with RADIUSdesk 
+## Auto-add RADIUSdesk users
+* Backend has a section in the ```.env``` file where you can define certain presets for RADIUSdesk.
+* See snippet below:
+
+```bash
+# ======================================================================================
+#  RADIUSdesk and Open5GS related
+# ======================================================================================
+
+# Django RADIUSdesk instance, realm and profile names for adding user (using the mobile app)
+
+RD_SERVER_NAME='RADIUSdesk Open5GS Instance'
+RD_REALM_NAME='Open5GS'
+RD_PROFILE_NAME='DATA-1M-UP-5M-DOWN'
+
+#Initial Top-Up - First top-up when a RADIUSdesk pre-paid user is added.
+# This is required / without the initial top-up there will be no data limit
+RD_TOP_UP_AMOUNT=1
+RD_TOP_UP_UNIT='gb'
+RD_TOP_UP_COMMENT='Complementary Bundle: 1GB'
+
+#Address range used by Open5GS Tunnel
+RD_OP5GN_IP_PREFIX='10.45.'
+
+#RADIUSdesk username prefix
+RD_USERNAME_PREFIX='OPN5G_'
+```
+* These are values that you can define and **have to match existing items** in Backend.
+* We used those items just added with the JSON file as an example.
+* These presets are used when:
+   * A user registers using the iNethi mobile app and provides the last 4 digits of their IMSI number.
+   * A user wants to add / associate more IMSI numbers to their iNethi account, again using the iNethi mobile app.
+* We will simulate it here using the Backend API interface.
