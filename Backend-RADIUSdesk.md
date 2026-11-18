@@ -235,4 +235,40 @@ RD_USERNAME_PREFIX='OPN5G_'
 ### Simulating user registration
 * We will simulate a user registration while looking at the Backend docker's feedback to see if it automatically added the associated RADIUSdesk user.
 * We go to the Backend API Interface to create a user: https://backend.inethilocal.net/api/v1/user/create/
-* 
+* We will use the following JSON
+```JSON
+{
+    "email": "dirkvanderwalt2@gmail.com",
+    "username": "dirkvanderwalt2",
+    "first_name": "Dirk",
+    "last_name": "van der Walt",
+    "phone_number": "0725967777",
+    "radiusdesk_username": "",
+    "radiusdesk_password": "",
+    "imsi": "",
+    "product_id_data": "",
+    "product_id_cents": "",
+    "password": "testing123",
+    "imsi_four": "0045",
+    "carrier_name": "",
+    "network_type": "",
+    "mobile_network_code": "",
+    "mobile_country_code": "",
+    "ip_address": ""
+}
+```
+* The one focus / extra item is ```imsi_four```. 
+* This will trigger the automatic addition of a user in RADIUSdesk.
+* We use the following conventions so our system works well with the Open5GS-NAS:
+   * The RADIUSdesk user's username will start with a common prefix defined in the ```.env``` file followed with the last four digits of the IMSI number.
+   * The RADIUSdesk user will have an IP field recorded which will be used in Open5GS-MAS. 
+   * The IP Address is derived from the IMSI last four digits.
+   * It will also get an initial complementary data top-up and the amount is from the ```.env``` file.
+
+<img width="1305" height="414" alt="auto-user" src="https://github.com/user-attachments/assets/ea84646c-360d-4864-acf1-38c8fd5ee0bf" />
+<img width="737" height="561" alt="data" src="https://github.com/user-attachments/assets/1d921c60-5eda-42f9-b87d-7b5a424e4a36" />
+
+## In closing
+* This brings us to the end of Backend and RADIUSdesk setup.
+* Next will be to configure RADIUSdesk and Open5GS-NAS to work together.
+
