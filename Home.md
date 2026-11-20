@@ -34,6 +34,7 @@ Make sure you understand the following technologies and concepts
 
 * [Keycloak and Backend](https://github.com/iNethi/inethi/wiki/Backend-Detail)
 * [Backend and RADIUSdesk](https://github.com/iNethi/inethi/wiki/Backend-RADIUSdesk)
+* [Open5GS and srsRAN](https://github.com/iNethi/inethi/wiki/Open5GS-srsRAN)
 * [RADIUSdesk and Open5GS-NAS](https://github.com/iNethi/inethi/wiki/RADIUSdesk-Open5GSNAS)
 * [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
 
