@@ -17,6 +17,7 @@
 * Finally we assume you have a UE to test with e.g. like our setup with the srsRAN (```UE``` -> ```eNodeB``` -> ```Open5GS Core``` -> ```Internet```)
 
 ## Configure Open5GS-NAS
+### Captive Portal
 * Open5GS-NAS are configured by the ```/etc/captive-portal/captive_portal.conf``` file.
 * We need to specify the IP Address of the RADIUS server which it will use along with the shared secret.
 * In our setup it will be the Wireguard VPN IP of the RADIUS desk server. (10.8.0.1)
@@ -75,5 +76,50 @@ sudo systemctl start accounting-updates
 sudo systemctl status accounting-updates
 
 ```
+* When we now try to go to a website in our Chrome browser which are attached to the UE we are redirected to the captive portal.
+
+<img width="903" height="869" alt="captive_portal" src="https://github.com/user-attachments/assets/5a578f1c-6d81-4d46-b6cc-62ec3cf4f42d" />
+
+* This is because the Open5GS-NAS is not yet registered on RADIUSdesk as a RADIUS client.
+
+## RADIUSdesk -> Add RADIUS Client
+* We can open our RADIUSdesk interface and navigate to ```RADIUS``` -> ```RADIUS Clients```.
+* Click on the ```New Arrivals``` (Green Car Button).
+* This will show the Open5GS-NAS as a new arrival. See screenshot below
+
+<img width="1259" height="384" alt="new_arrival" src="https://github.com/user-attachments/assets/6b34aa92-f3a3-458b-bbc0-09a087ab6657" />
+
+* Attach it as a RADIUS Client in the Open5GS Cloud.
+
+## RADIUSdesk -> Add Permanent User
+* We will also add a Permanent User using our convention for the ```imsi = 001010000000002``` number.
+* It is important that the Static IP matches the IP Address which we asinged to the SIM card since RADIUSdesk will use that to identify the user.
+* Everything should now be in place on the RADIUS side to authenticate the subscriber.
+
+## RADIUSdesk -> Active User
+
+* Restart the Open5GS-NAS once more and try to get to the Internet through Chrome.
+```bash
+#Captive Portal
+sudo systemctl stop captive-portal
+sudo systemctl start captive-portal
+sudo systemctl status captive-portal
+
+#Accounting Updates
+sudo systemctl stop accounting-updates
+sudo systemctl start accounting-updates
+sudo systemctl status accounting-updates
+```
+* You should see the user ```OPN5G_0002``` now flagged as active.
+
+<img width="1246" height="566" alt="active" src="https://github.com/user-attachments/assets/18a2e794-e498-4649-be7c-7c031c868af5" />
+
+## Speed test
+* We can now test the connection on Chrome
+* In the screenshot below we can see how the profile's speed limits are applied to the user.
+
+<img width="889" height="478" alt="speed" src="https://github.com/user-attachments/assets/53b11366-7449-4d0f-970c-1aff60a26b70" />
+
+
 
 
