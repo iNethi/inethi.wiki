@@ -120,6 +120,12 @@ sudo systemctl status accounting-updates
 
 <img width="889" height="478" alt="speed" src="https://github.com/user-attachments/assets/53b11366-7449-4d0f-970c-1aff60a26b70" />
 
+## RADIUSdesk COA
+* Finally we can test COA where RADIUSdesk will instruct Open5GS-NAS to re-authenticate the specific user.
+* This comes in handy when for instance we suspend a user's account or we want to give them more bandwidth.
+* See the screenshot below where we moved them to a faster profile:
+
+<img width="912" height="325" alt="high_speed" src="https://github.com/user-attachments/assets/b9ef63fe-2a55-4dbb-b674-0631e540b975" />
 
 
 
