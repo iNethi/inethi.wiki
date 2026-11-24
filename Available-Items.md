@@ -13,7 +13,8 @@
 | RADIUSdesk      | Web-based management platform and front-end for FreeRADIUS|radiusdesk.inethilocal.net  |
 | Backend  | Services for authentication, crypto currency and user management |backend.inethilocal.net  | 
 | Open5GS with Open5GS-NAS  | Open5GS server with RADIUS capable NAS to manage usage  |(see Open5GS NMS)| 
-| Open5GS NMS  | Advanced NMS for Open5GS  |open5gs-nms.inethilocal.net | 
+| Open5GS NMS  | Advanced NMS for Open5GS  |open5gs-nms.inethilocal.net |
+|srsRAN 4G | Install eNodeB with ZMQ Virtual Radios and UE to test Open5GS | (Use CLI) |
 
 ### Optional items
 | Component        | Short description   | URL to reach it (local deployments)  |
