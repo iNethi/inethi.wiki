@@ -36,6 +36,7 @@ Make sure you understand the following technologies and concepts
 * [Backend and RADIUSdesk](https://github.com/iNethi/inethi/wiki/Backend-RADIUSdesk)
 * [Open5GS and srsRAN](https://github.com/iNethi/inethi/wiki/Open5GS-srsRAN)
 * [RADIUSdesk and Open5GS-NAS](https://github.com/iNethi/inethi/wiki/RADIUSdesk-Open5GSNAS)
+* [Backend M-Pesa integration](https://github.com/iNethi/inethi/wiki/Backend-M-Pesa)
 * [Health Checks](https://github.com/iNethi/inethi/wiki/Health-Checks)
 
 ## Developer Notes
