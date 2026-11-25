@@ -81,4 +81,70 @@ MPESA_ENV = "sandbox"
 * The latest code of the iNethi Mobile App includes M-Pesa support.
 * You can test it out using the test phone number ```25470837149``` as a client. 
 
-<img alt="mobile-m-pesa" src="https://github.com/user-attachments/assets/b4ba1112-4d5a-463e-9c97-6a6b1073c7ba" />
+<img width="360" height="800" alt="mobile-m-pesa" src="https://github.com/user-attachments/assets/70dd8293-bf1b-4675-ada3-b0d0dfa365cf" />
+
+* This action resulted in the following ```Bundle Purchase``` item to be created on our system.
+* Unfortunately the Daraja sandbox environment did not work as expected and although the callback did happen it was with failure code (```1032```).
+
+```JSON
+{
+   "result_code": 1032, 
+   "result_desc": "Request Cancelled by user.", 
+   "ResponseCode": "0", 
+   "CustomerMessage": "Success. Request accepted for processing", 
+   "CheckoutRequestID": "ws_CO_251120261619406708374140", 
+   "MerchantRequestID": "1cd1-46f5-af0b-8e330f1a2ac5200190", 
+   "ResponseDescription": "Success. Request accepted for processing"
+}
+```  
+
+* See screenshot below:
+<img alt="failed" src="https://github.com/user-attachments/assets/e32df4bc-6126-45e7-9a74-f904555fb44c" />
+
+
+### Simulating a success
+
+> [!CAUTION]
+> We will next be simulating a successful sandbox transaction to test the issue of a data bundle in RADIUSdesk.
+
+* The following ```curl``` call simulates a success. Use the ```Payment reference``` that was recorded.
+* This is unique per transaction and remember to use your own server's FQDN.
+
+```bash
+
+curl -X POST https://backend.inethi-test.online/api/v1/mpesa/callback/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "Body": {
+      "stkCallback": {
+        "MerchantRequestID": "8653-4975-8760-51c441456f37478655",
+        "CheckoutRequestID": "ws_CO_251120261619406708374140",
+        "ResultCode": 0,
+        "ResultDesc": "The service request is processed successfully.",
+        "CallbackMetadata": {
+          "Item": [
+            {"Name": "Amount", "Value": 100},
+            {"Name": "MpesaReceiptNumber", "Value": "SLK892JKL1"},
+            {"Name": "Balance"},
+            {"Name": "TransactionDate", "Value": 20261122172000},
+            {"Name": "PhoneNumber", "Value": 254708374149}
+          ]
+        }
+      }
+    }
+  }'
+
+
+```
+* You should get the following in reply:
+```JSON
+{"ResultCode":0,"ResultDesc":"Callback received successfully"}
+```
+* We can now also confirm on the RADIUSdesk that is linked with Backend if the data bundle was issued.
+
+<img alt="10-GB-Topup" src="https://github.com/user-attachments/assets/a52f1a2f-a71a-4393-8572-dc7725e8ce1f" />
+
+* Finally the iNethi Mobile App will also reflect this transaction:
+
+<img width="360" height="800" alt="10-GB-Topup-mobile" src="https://github.com/user-attachments/assets/f86debd0-2c55-426f-a8a1-b36b97cd7acd" />
+
