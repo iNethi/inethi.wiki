@@ -18,6 +18,10 @@ STK Push (SIM Toolkit Push), officially called **M-Pesa Express**, is a payment 
 1. **Customer enters PIN:** The user enters their M-Pesa PIN to confirm—no need to navigate the M-Pesa menu or manually type Paybill/Till numbers.
 1. **Callback confirmation:** Safaricom processes the payment and sends a JSON response (callback) to your server confirming whether the transaction succeeded or failed. (Safaricom -> Backend)
 
+### Manditory requirement
+* Since Safaricom issues a callback, it should be able to reach Backend through a public FQDN (inethilocal.net will NOT work)
+
+
 ## Daraja Developer Portal
 * The first step to do M-Pesa integration is to register on the [Daraja Developer Portal](https://developer.safaricom.co.ke).
 * Navigate to ```My Apps``` and click on ```Create Sandbox App```.
@@ -64,3 +68,7 @@ MPESA_ENV = "sandbox"
 > docker compose -f docker-compose-prod.yml down
 > docker compose -f docker-compose-prod.yml up
 > ```
+
+## Data bundles for M-Pesa
+* The Backend admin interface allows you to manage the Data bundles that an iNethi user can select when purchasing top-ups on the iNethi Phone App.
+* Navigate the the Backend Admin web-app (https://backend.inethi-test.online/admin/) - Substitute with your FQDN
