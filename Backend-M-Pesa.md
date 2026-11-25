@@ -54,3 +54,13 @@ MPESA_PASSKEY = "Daraja_Developer_Portal_App_MPESA_PASSKEY"
 MPESA_CALLBACK_URL = "https://backend._YOUR_BACKEND_FQDN_/api/v1/mpesa/callback/"
 MPESA_ENV = "sandbox"
 ```
+* Appply those changes with the following procedure:
+
+> [!IMPORTANT]
+> * After you made changes to the ```.env``` file, you need to build the docker container again
+> * change to the directory where you checked out the Backend code
+> * Issue the following commands
+> ```bash
+> docker compose -f docker-compose-prod.yml down
+> docker compose -f docker-compose-prod.yml up
+> ```
