@@ -40,7 +40,7 @@
 * When you use the Wizard to create a Cloud, the name of the Cloud, Realm and Profiles are all derived from the name you provide.
 * If you want to find the **id** of the Cloud, navigate to ``Other -> Clouds``.
 * See screenshot below:
-<img width="1410" height="664" alt="cloud_id" src="https://github.com/user-attachments/assets/6824bbce-8f63-4b03-9961-127f8252cf48" />
+<img alt="cloud_id" src="https://github.com/user-attachments/assets/6824bbce-8f63-4b03-9961-127f8252cf48" />
 
 ## Realm ##
 * In our case the Wizard created the Open5GS Realm.
@@ -48,8 +48,8 @@
 * Edit the Realm and **clear** the ```Add suffix when creating permanent users``` checkbox.
 * If you want to discover the **id** of the Realm, there is hidden column on the grid that can be displayed.
 * See screenshots below:
-<img width="963" height="455" alt="realm_1" src="https://github.com/user-attachments/assets/9fea10e3-8148-485b-867b-efffcf93e3bd" />
-<img width="1105" height="379" alt="realm_id" src="https://github.com/user-attachments/assets/86bee88c-4eaa-4a9b-add0-9903112c693e" />
+<img alt="realm_1" src="https://github.com/user-attachments/assets/9fea10e3-8148-485b-867b-efffcf93e3bd" />
+<img alt="realm_id" src="https://github.com/user-attachments/assets/86bee88c-4eaa-4a9b-add0-9903112c693e" />
 
 ## Profiles ##
 * Creating the profiles is a bit more involved.
@@ -61,8 +61,8 @@
 * Take care to enable ```Top-Up``` data limit and enable speed limit.
 * If you want to discover the **id** of the Profiles, there is hidden column on the grid that can be displayed.
 * See the screenshots below.
-<img width="1364" height="861" alt="profile" src="https://github.com/user-attachments/assets/5a3bd2da-e7ad-4494-b94c-58b7a4dde5b2" />
-<img width="984" height="465" alt="profile_id" src="https://github.com/user-attachments/assets/0982cbd9-07a8-45c3-8d24-be81ea86f39b" />
+<img alt="profile" src="https://github.com/user-attachments/assets/5a3bd2da-e7ad-4494-b94c-58b7a4dde5b2" />
+<img alt="profile_id" src="https://github.com/user-attachments/assets/0982cbd9-07a8-45c3-8d24-be81ea86f39b" />
 
 ### Jotted down info for JSON file
 
@@ -265,8 +265,8 @@ RD_USERNAME_PREFIX='OPN5G_'
    * The IP Address is derived from the IMSI last four digits.
    * It will also get an initial complementary data top-up and the amount is from the ```.env``` file.
 
-<img width="1305" height="414" alt="auto-user" src="https://github.com/user-attachments/assets/ea84646c-360d-4864-acf1-38c8fd5ee0bf" />
-<img width="737" height="561" alt="data" src="https://github.com/user-attachments/assets/1d921c60-5eda-42f9-b87d-7b5a424e4a36" />
+<img alt="auto-user" src="https://github.com/user-attachments/assets/ea84646c-360d-4864-acf1-38c8fd5ee0bf" />
+<img alt="data" src="https://github.com/user-attachments/assets/1d921c60-5eda-42f9-b87d-7b5a424e4a36" />
 
 ## In closing
 * This brings us to the end of Backend and RADIUSdesk setup.
