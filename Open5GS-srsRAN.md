@@ -41,7 +41,7 @@ sudo systemctl status open5gs-mmed open5gs-smfd open5gs-pcrfd
 * Log in and navigate to the ```RAN Network``` option on the left.
 * See screenshot below indicating that there are no active eNodeBs connected.
 
-<img width="1916" height="514" alt="4g_before" src="https://github.com/user-attachments/assets/697b7a7c-98be-48bd-9a4e-6a5420133c7d" />
+<img alt="4g_before" src="https://github.com/user-attachments/assets/697b7a7c-98be-48bd-9a4e-6a5420133c7d" />
 
 * Next we open a terminal and start the eNodeB from srsRAN.
 * The iNethi installer includes some pre-configured config files and helper scripts under ```/opt/srsran_4g/samples/```.
@@ -86,7 +86,7 @@ Setting frequency: DL=2680.0 Mhz, UL=2560.0 MHz for cc_idx=0 nof_prb=25
 * Now refresh the screen on the NMS to confirm also on the Open5GS side that it made contact.
 * See screenshot below:
 
-<img width="1917" height="554" alt="4g_after" src="https://github.com/user-attachments/assets/f8b862aa-f9fc-47b3-8c3a-357d28398291" />
+<img  alt="4g_after" src="https://github.com/user-attachments/assets/f8b862aa-f9fc-47b3-8c3a-357d28398291" />
 
 * We now have the Open5GS Core and the srsRAN eNodeB connected and up and running.
 
@@ -96,7 +96,7 @@ Setting frequency: DL=2680.0 Mhz, UL=2560.0 MHz for cc_idx=0 nof_prb=25
 * We will choose one with a fixed IP since that will be a requirement for our RADIUS integration (Open5GS-NAS).
 * See screenshot below
 
-<img width="1381" height="768" alt="subscriber" src="https://github.com/user-attachments/assets/3c772d2c-4e60-4607-bddb-e9564a6dc4d9" />
+<img  alt="subscriber" src="https://github.com/user-attachments/assets/3c772d2c-4e60-4607-bddb-e9564a6dc4d9" />
 
 * We then use that information and edit the ```/opt/srsran_4g/samples/ue.conf``` file.
 * Change this to match one of the subscribers on your deployment.
@@ -202,7 +202,7 @@ sudo ./start_chrome.sh
 
 * You can confirm the connection is active on the NMS. See screenshot below
 
-<img width="1676" height="321" alt="connected" src="https://github.com/user-attachments/assets/69d2d7a0-b80e-4139-803c-128eead1346c" />
+<img alt="connected" src="https://github.com/user-attachments/assets/69d2d7a0-b80e-4139-803c-128eead1346c" />
 
 ## Some Gotchas
 
