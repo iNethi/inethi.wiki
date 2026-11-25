@@ -4,6 +4,7 @@
 * We will make use of the **STK Push** function of M-Pesa.
 * We will cover the following
    * Register on the Daraja Developer Portal and creating a sandbox app.
+   * Configure Backend variables to match the values of the sandbox app.
    * Adding data bundles on Backend by using the admin interface.
    * Testing a data purchase using the iNethi Mobile App.
 
@@ -16,3 +17,26 @@ STK Push (SIM Toolkit Push), officially called **M-Pesa Express**, is a payment 
 1. **Pop-up appears on phone:** Safaricom pushes an interactive prompt onto the customer's phone screen showing the merchant name and amount.
 1. **Customer enters PIN:** The user enters their M-Pesa PIN to confirm—no need to navigate the M-Pesa menu or manually type Paybill/Till numbers.
 1. **Callback confirmation:** Safaricom processes the payment and sends a JSON response (callback) to your server confirming whether the transaction succeeded or failed. (Safaricom -> Backend)
+
+## Daraja Developer Portal
+* The first step to do M-Pesa integration is to register on the [Daraja Developer Portal](https://developer.safaricom.co.ke).
+* Navigate to ```My Apps``` and click on ```Create Sandbox App```.
+* Give the app a name and select ```Lipa Na M-Pesa Sandbox``` which is the **STK Push** type of app.
+
+<img alt="safaricom-sandbox" src="https://github.com/user-attachments/assets/fe2bb509-5f58-4345-b766-d6017ef41f43" />
+
+* This will provide you with the following items that you will use to configure Backend
+   * Consumer Key
+   * Consumer Secret
+   * Passkey
+
+* One last item that needs mention on the Daraja Developer Portal is ```Test Credentials```.
+* It contains a Phone Number that is supposed to always accept any transaction you **STK Push** to it.
+* Our own tests proof otherwise and we never managed to get a successful transaction using that phone number.
+* On this page we will give you an alternative action to simulate a successful transaction.
+* Below is a screenshot of the test phone number. 
+
+<img alt="test_credentials" src="https://github.com/user-attachments/assets/bbd28422-705f-4beb-b3a8-ee8118cdeea0" />
+
+## Backend variables
+* Next we have to configure Backend to use the variables from our sandbox app along with a couple of other M-Pesa related ones.
