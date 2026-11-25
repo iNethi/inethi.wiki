@@ -71,4 +71,14 @@ MPESA_ENV = "sandbox"
 
 ## Data bundles for M-Pesa
 * The Backend admin interface allows you to manage the Data bundles that an iNethi user can select when purchasing top-ups on the iNethi Phone App.
-* Navigate the the Backend Admin web-app (https://backend.inethi-test.online/admin/) - Substitute with your FQDN
+* Open the Backend Admin web-app (https://backend.inethi-test.online/admin/) - Substitute with your FQDN
+* Navigate to ```RADIUSdesk``` and ```Internet Bundles```.
+* Create various bundle sizes with the pricing you want.
+
+<img alt="BackendBundle" src="https://github.com/user-attachments/assets/1708a78c-4a1c-4197-a6b9-f9af73584867" />
+
+## Using M-Pesa from the iNethi Mobile App
+* The latest code of the iNethi Mobile App includes M-Pesa support.
+* You can test it out using the test phone number ```25470837149``` as a client. 
+
+<img alt="mobile-m-pesa" src="https://github.com/user-attachments/assets/b4ba1112-4d5a-463e-9c97-6a6b1073c7ba" />
