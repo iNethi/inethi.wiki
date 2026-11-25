@@ -4,7 +4,7 @@
 * The order of installation is important and will require you to install and run Keycloak before Backend.
 * You will first need to get information from Keycloak that is used by Backend.
 * After you got the information from Keycloak, you can configure and install Backend.
-* We can do a basic test to establish that Backend and Keycloak is configured correctly.
+* We can do a basic test to establish that Backend and Keycloak are configured correctly.
 * We will be covering these steps in this document.
 
 ## Keycloak
@@ -161,14 +161,14 @@ KEYCLOAK_CLIENT_SECRET="REPLACE_WITH_YOUR_SECRET"
 ```
 * Submit it and refresh the other screens to confirm the user was created.
 #### API screenshot
-<img width="717" height="612" alt="api_basic_created" src="https://github.com/user-attachments/assets/89bbd4a1-93ff-4524-8989-2d4410cd7bac" />
+<img alt="api_basic_created" src="https://github.com/user-attachments/assets/89bbd4a1-93ff-4524-8989-2d4410cd7bac" />
 
 #### Admin screenshot
-<img width="1073" height="584" alt="admin_basic_created" src="https://github.com/user-attachments/assets/5ff40a55-5987-4ec9-88ef-d4c8f7e6135f" />
+<img alt="admin_basic_created" src="https://github.com/user-attachments/assets/5ff40a55-5987-4ec9-88ef-d4c8f7e6135f" />
 
 #### Keycloak screenshot
 
-<img width="1707" height="493" alt="keycloak_basic_created" src="https://github.com/user-attachments/assets/703ad064-bfa7-41b5-a42f-5bbb27e69033" />
+<img alt="keycloak_basic_created" src="https://github.com/user-attachments/assets/703ad064-bfa7-41b5-a42f-5bbb27e69033" />
 
 ### Remove the user
 * If you decide to delete the user it is a two step process
