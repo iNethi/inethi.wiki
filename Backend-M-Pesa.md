@@ -40,3 +40,17 @@ STK Push (SIM Toolkit Push), officially called **M-Pesa Express**, is a payment 
 
 ## Backend variables
 * Next we have to configure Backend to use the variables from our sandbox app along with a couple of other M-Pesa related ones.
+* The Backend app has an ```.env``` file where we configure certain variables.
+* Look for the following section and replace those values to match your setup:
+```bash
+# ======================================================================================
+# M-Pesa Related
+# ======================================================================================
+
+MPESA_CONSUMER_KEY = "Daraja_Developer_Portal_App_MPESA_CONSUMER_KEY"
+MPESA_CONSUMER_SECRET = "Daraja_Developer_Portal_App_MPESA_CONSUMER_SECRET"
+MPESA_SHORTCODE = "174379"
+MPESA_PASSKEY = "Daraja_Developer_Portal_App_MPESA_PASSKEY"
+MPESA_CALLBACK_URL = "https://backend._YOUR_BACKEND_FQDN_/api/v1/mpesa/callback/"
+MPESA_ENV = "sandbox"
+```
