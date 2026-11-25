@@ -78,7 +78,7 @@ sudo systemctl status accounting-updates
 ```
 * When we now try to go to a website in our Chrome browser which are attached to the UE we are redirected to the captive portal.
 
-<img width="903" height="869" alt="captive_portal" src="https://github.com/user-attachments/assets/5a578f1c-6d81-4d46-b6cc-62ec3cf4f42d" />
+<img alt="captive_portal" src="https://github.com/user-attachments/assets/5a578f1c-6d81-4d46-b6cc-62ec3cf4f42d" />
 
 * This is because the Open5GS-NAS is not yet registered on RADIUSdesk as a RADIUS client.
 
@@ -87,7 +87,7 @@ sudo systemctl status accounting-updates
 * Click on the ```New Arrivals``` (Green Car Button).
 * This will show the Open5GS-NAS as a new arrival. See screenshot below
 
-<img width="1259" height="384" alt="new_arrival" src="https://github.com/user-attachments/assets/6b34aa92-f3a3-458b-bbc0-09a087ab6657" />
+<img alt="new_arrival" src="https://github.com/user-attachments/assets/6b34aa92-f3a3-458b-bbc0-09a087ab6657" />
 
 * Attach it as a RADIUS Client in the Open5GS Cloud.
 
@@ -112,20 +112,20 @@ sudo systemctl status accounting-updates
 ```
 * You should see the user ```OPN5G_0002``` now flagged as active.
 
-<img width="1246" height="566" alt="active" src="https://github.com/user-attachments/assets/18a2e794-e498-4649-be7c-7c031c868af5" />
+<img alt="active" src="https://github.com/user-attachments/assets/18a2e794-e498-4649-be7c-7c031c868af5" />
 
 ## Speed test
 * We can now test the connection on Chrome
 * In the screenshot below we can see how the profile's speed limits are applied to the user.
 
-<img width="889" height="478" alt="speed" src="https://github.com/user-attachments/assets/53b11366-7449-4d0f-970c-1aff60a26b70" />
+<img alt="speed" src="https://github.com/user-attachments/assets/53b11366-7449-4d0f-970c-1aff60a26b70" />
 
 ## RADIUSdesk COA
 * Finally we can test COA where RADIUSdesk will instruct Open5GS-NAS to re-authenticate the specific user.
 * This comes in handy when for instance we suspend a user's account or we want to give them more bandwidth.
 * See the screenshot below where we moved them to a faster profile:
 
-<img width="912" height="325" alt="high_speed" src="https://github.com/user-attachments/assets/b9ef63fe-2a55-4dbb-b674-0631e540b975" />
+<img alt="high_speed" src="https://github.com/user-attachments/assets/b9ef63fe-2a55-4dbb-b674-0631e540b975" />
 
 
 
