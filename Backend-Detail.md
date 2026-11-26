@@ -104,6 +104,8 @@ Your Backend (localhost:8000)
 
 ### Variables used by Backend install script
 * The Backend install script source an ```.env``` file which has some Keycloak specific variables defined.
+* One item needs a bit of more unpacking. This is ```KEYCLOAK_URL="http://inethi-keycloak:8080"```.
+* We specify the **internal** hostname for the keycloak server. Use ```docker network inspect inethi-bridge-traefik``` to confirm the name.
 ```bash
 # Keycloak config
 # Don't think these are used ....
