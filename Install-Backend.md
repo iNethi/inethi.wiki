@@ -63,9 +63,51 @@ la -a
 * We will take our proof of concept install DNS of ```inethi-test.online``` as reference in the samples
 
 ### Allowed and trusted hosts
+* Here is the allowed hosts section for our POC
+* The FQDN of the server is ```backend.inethi-test.online``` which points to ```2.29.106.78```.
+* There is also the internal hostname  of the Backend server (```inethi-backend-v1```) on the Docker network ```inethi-bridge-traefik```.
+
+```bash
+# Django Settings
+# For ALLOWED_HOSTS, list your hosts separated by commas
+ALLOWED_HOSTS=127.0.0.1,localhost,backend.inethi-test.online,inethi-backend-v1,2.29.106.78
+# For CSRF_TRUSTED_ORIGINS, include the protocol and separate by commas
+CSRF_TRUSTED_ORIGINS=https://10.0.2.2,https://example.com,https://backend.inethi-test.online
+# For CORS_ALLOWED_ORIGINS, include the protocol and separate by commas
+CORS_ALLOWED_ORIGINS="http://localhost:3000,http://127.0.0.1:3000,https://backend.inethi-test.online"
+
+```
 
 ### Keycloak settings
+* The central user store that Backend use is Keycloak
+* There is a dedicated Wiki page on how to get the values for the ```.env``` file [here](https://github.com/iNethi/inethi/wiki/Backend-Detail)
+
+```bash
+# These are used
+# Keycloak Realm
+KEYCLOAK_REALM="inethi-services"
+# Keycloak admin user
+KEYCLOAK_ADMIN="inethi"
+KEYCLOAK_ADMIN_PASSWORD="iNethi2026#"
+# Keycloak client detail
+KEYCLOAK_URL="http://inethi-keycloak:8080"
+KEYCLOAK_BACKEND_CLIENT_ID="inethi-backend-client"
+KEYCLOAK_CLIENT_SECRET="OlCYVxjS46IHK95X4lH5hRbMGUZ4they"
+
+```
 
 ### Traefik settings
+* The last important section is Traefik related specifically ```TRAEFIK_BACKEND_HOST```.
+* This must be the FQDN to match your setup so Traefik can route the requests to Backend.
+
+```bash
+# ===============
+# Traefik Configuration
+TRAEFIK_BACKEND_HOST="backend.inethi-test.online"
+TRAEFIK_ENTRYPOINTS="websecure"
+TRAEFIK_CERTRESOLVER="letsencrypt"
+TRAEFIK_NETWORK_BRIDGE="inethi-bridge-traefik"
+
+```
 
 ## Install instructions
