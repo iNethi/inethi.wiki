@@ -33,14 +33,39 @@
    * RADIUSdesk
 
 ## Get the Backend code
-* Backend is in a git repository. We will check it out and switch to the ```feature-mpesa-payment``` branch which has the latest code.
-```
-git clone 
-```
+* Backend is in a git repository. 
+* We will check it out and switch to the ```feature-mpesa-payment``` branch which has the latest code.
 
+```bash
+git clone https://github.com/iNethi/backend-public.git
+cd backend-public
+git checkout feature-mpesa-payment
+```
 
 * Next we will cover the .env file which is very important to configure correct for a working Backend install.
 
 ## The .env file
+* Start with a copy of the .env.example 
+
+```bash
+# Remember since the .env file starts with a '.' it is hidden and only shows with 'ls -a'
+ls -a
+cp .env.example .env
+la -a
+```
+* There are three sections which will need to be modified to fit your specific environment.
+* The other sections can be modified later or the defaults will work just fine.
+* The important sections are:
+   * Allowed and trusted hosts
+   * Keycloak settings
+   * Traefik settings
+
+* We will take our proof of concept install DNS of ```inethi-test.online``` as reference in the samples
+
+### Allowed and trusted hosts
+
+### Keycloak settings
+
+### Traefik settings
 
 ## Install instructions
