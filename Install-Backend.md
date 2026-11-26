@@ -16,13 +16,30 @@
 
 
 ## Communicating with other systems
+
 * From the schematic we can see that Backend have a couple of external systems it needs to communicate with.
 * Backend has to be configured in such a way that it:
    * Knows where those systems are. (Some are on the Docker network, some are on the Internet)
    * Be supplied with credentials to interact with those systems.
 * We provide those configuration information in one of two ways:
-   * Environment variables inside the ```.env``` file (M-Pesa environment).
-   * Recorded data inside database tables (RADIUSdesk server details).
+   * Environment variables inside the ```.env``` file ([M-Pesa environment](https://github.com/iNethi/inethi/wiki/Backend-M-Pesa#backend-variables)).
+   * Recorded data inside database tables ([RADIUSdesk server details](https://github.com/iNethi/inethi/wiki/Backend-RADIUSdesk#add-radiusdesk-info-to-backend))
+   * Or even a combination of both ([RADIUSdesk server details](https://github.com/iNethi/inethi/wiki/Backend-RADIUSdesk#add-radiusdesk-info-to-backend))
+
+## Pre-Install checks
+* Makes sure the server on which you want to install Backend on have the following running from the iNethi installer
+   * Traefik
+   * Keycloak
+   * RADIUSdesk
+
+## Get the Backend code
+* Backend is in a git repository. We will check it out and switch to the ```feature-mpesa-payment``` branch which has the latest code.
+```
+git clone 
+```
+
+
+* Next we will cover the .env file which is very important to configure correct for a working Backend install.
 
 ## The .env file
 
