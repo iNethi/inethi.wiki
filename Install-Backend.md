@@ -12,7 +12,17 @@
    * Access available iNethi applications on the local iNethi network
 * See the simplified schematic below.
 
+<img  alt="Backend" src="https://github.com/user-attachments/assets/7fc0a467-a972-4b8e-a512-adcf36d4ca86" />
 
+
+## Communicating with other systems
+* From the schematic we can see that Backend have a couple of external systems it needs to communicate with.
+* Backend has to be configured in such a way that it:
+   * Knows where those systems are. (Some are on the Docker network, some are on the Internet)
+   * Be supplied with credentials to interact with those systems.
+* We provide those configuration information in one of two ways:
+   * Environment variables inside the ```.env``` file (M-Pesa environment).
+   * Recorded data inside database tables (RADIUSdesk server details).
 
 ## The .env file
 
