@@ -111,3 +111,51 @@ TRAEFIK_NETWORK_BRIDGE="inethi-bridge-traefik"
 ```
 
 ## Install instructions
+* After you adjusted the ```.env``` file to match your setup you can now do the installation of Backend.
+* There is a ```setup.sh``` script which you should run to complete the Docker containers.
+* Here are some handy feedback in the feedback on the completed install:
+
+```bash
+✓ All containers are running!
+
+You can now access:
+- Admin Interface: http://<your_domain>:8000/admin
+- API Docs: http://<your_domain>:8000/api/v1/docs
+- API Schema: http://<your_domain>:8000/api/v1/schema/
+
+To view logs, use:
+  docker compose -f docker-compose-prod.yml logs -f [service_name]
+  Available services: app, db, redis, celery, celery_beat
+
+To stop all services:
+  docker compose -f docker-compose-prod.yml down
+
+Useful commands:
+  docker compose -f docker-compose-prod.yml logs app        # View Django logs
+  docker compose -f docker-compose-prod.yml logs celery    # View Celery worker logs
+  docker compose -f docker-compose-prod.yml restart app    # Restart Django service
+
+Management commands:
+  docker compose -f docker-compose-prod.yml exec app python manage.py create_superuser
+  docker compose -f docker-compose-prod.yml exec app python manage.py shell
+
+
+==================================
+Setup Complete!
+==================================
+
+iNethi backend is now running successfully!
+All services are up and database has been populated with initial data.
+
+```
+* This command should just be issued during the initial install.
+* If there are changes and updates to the ```.env``` file you should use the following sequence:
+
+> [!IMPORTANT]
+> * After you made changes to the ```.env``` file, you need to build the docker container again
+> * change to the directory where you checked out the Backend code
+> * Issue the following commands
+> ```bash
+> docker compose -f docker-compose-prod.yml down
+> docker compose -f docker-compose-prod.yml up
+> ```
